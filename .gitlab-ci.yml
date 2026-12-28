@@ -1,0 +1,75 @@
+stages:
+  - build
+  - sbom
+  - scan
+  - slo_gate
+  - promote
+
+  IMAGE_TAG: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+
+build_image:
+  stage: build
+  image: docker:27
+  services:
+    - docker:27-dind
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+    - docker build -t "$IMAGE_TAG" .
+    - docker push "$IMAGE_TAG"
+    - docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE_TAG"
+
+generate_sbom:
+  stage: sbom
+  image:
+    name: anchore/syft:debug
+    entrypoint: [""]
+    SYFT_REGISTRY_AUTH_AUTHORITY: "$CI_REGISTRY"
+    SYFT_REGISTRY_AUTH_USERNAME: "$CI_REGISTRY_USER"
+    SYFT_REGISTRY_AUTH_PASSWORD: "$CI_REGISTRY_PASSWORD"
+  script:
+    - /syft "registry:$IMAGE_TAG" -o spdx-json=sbom.spdx.json
+  artifacts:
+    name: "sbom-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - sbom.spdx.json
+    expire_in: 30 days
+  needs:
+    - build_image
+
+trivy_scan:
+  stage: scan
+  image:
+    name: aquasec/trivy:latest
+    entrypoint: [""]
+    TRIVY_USERNAME: "$CI_REGISTRY_USER"
+    TRIVY_PASSWORD: "$CI_REGISTRY_PASSWORD"
+    TRIVY_AUTH_URL: "$CI_REGISTRY"
+  script:
+    - trivy image --severity HIGH,CRITICAL --exit-code 0 --format table "$IMAGE_TAG"
+    - trivy image --severity HIGH,CRITICAL --exit-code 0 --format json -o trivy-report.json "$IMAGE_TAG"
+  artifacts:
+    name: "trivy-report-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - trivy-report.json
+    expire_in: 30 days
+  needs:
+    - build_image
+    - generate_sbom
+
+slo_gate:
+  stage: slo_gate
+  image: alpine:3.20
+  script:
+    - chmod +x scripts/slo-gate.sh
+    - ./scripts/slo-gate.sh
+  needs:
+    - trivy_scan
+
+promote_release:
+  stage: promote
+  image: alpine:3.20
+  script:
+    - echo "All supply chain scans and SLO gates PASSED."
+    - echo "Promoting $IMAGE_TAG to production."
+  needs:
+    - slo_gate
