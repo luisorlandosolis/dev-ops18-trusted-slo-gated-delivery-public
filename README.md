@@ -84,7 +84,7 @@ GitLab Repo & CI/CD Pipeline -> Supply Chain (build -> sbom -> scan) -> OpenTofu
 
 - **Handoff & Ops Runbook:** [docs/HANDOFF.md](docs/HANDOFF.md)
 - **Architecture & Decisions:** [docs/architecture.md](docs/architecture.md) | [docs/decisions.md](docs/decisions.md) | [docs/build-log.md](docs/build-log.md) | [docs/build-plan.md](docs/build-plan.md) | [docs/changelog.md](docs/changelog.md) | [docs/lessons-learned.md](docs/lessons-learned.md)
-- **Discovery & Baselines:** [docs/discovery/<K3S_NODE_B>-baseline.md](docs/discovery/<K3S_NODE_B>-baseline.md) | [docs/discovery/supply-chain-baseline.md](docs/discovery/supply-chain-baseline.md)
+- **Discovery & Baselines:** [docs/discovery/cluster-baseline.md](docs/discovery/cluster-baseline.md) | [docs/discovery/supply-chain-baseline.md](docs/discovery/supply-chain-baseline.md)
 - **SLO Gating & Policy:** [docs/slo-gating/sli-slo-definitions.md](docs/slo-gating/sli-slo-definitions.md) | [docs/slo-gating/error-budget-policy.md](docs/slo-gating/error-budget-policy.md)
 - **Operator Runbooks:** [docs/runbooks/mr-workflow.md](docs/runbooks/mr-workflow.md) | [docs/runbooks/rollback-recovery.md](docs/runbooks/rollback-recovery.md) | [docs/runbooks/slo-gate-remediation.md](docs/runbooks/slo-gate-remediation.md)
 
@@ -107,7 +107,7 @@ Report-only baseline scan (`HIGH,CRITICAL`, `--exit-code 0`): ![Trivy Report](sc
 > **Latest Update (Pipeline `#3256639517`):** Full supply chain + IaC pipeline passed (`build -> sbom -> scan -> init -> validate -> plan / proxmox-plan`), leaving manual `apply` / `proxmox-apply` gates untouched. See [`docs/HANDOFF.md`](docs/HANDOFF.md) for next steps.
 - **Handoff & Ops Runbook:** [docs/HANDOFF.md](docs/HANDOFF.md)
 - **Architecture & Decisions:** [docs/architecture.md](docs/architecture.md) | [docs/decisions.md](docs/decisions.md) | [docs/build-log.md](docs/build-log.md) | [docs/build-plan.md](docs/build-plan.md) | [docs/changelog.md](docs/changelog.md) | [docs/lessons-learned.md](docs/lessons-learned.md)
-- **Discovery & Baselines:** [docs/discovery/<K3S_NODE_B>-baseline.md](docs/discovery/<K3S_NODE_B>-baseline.md) | [docs/discovery/supply-chain-baseline.md](docs/discovery/supply-chain-baseline.md)
+- **Discovery & Baselines:** [docs/discovery/cluster-baseline.md](docs/discovery/cluster-baseline.md) | [docs/discovery/supply-chain-baseline.md](docs/discovery/supply-chain-baseline.md)
 - **SLO Gating & Policy:** [docs/slo-gating/sli-slo-definitions.md](docs/slo-gating/sli-slo-definitions.md) | [docs/slo-gating/error-budget-policy.md](docs/slo-gating/error-budget-policy.md)
 - **Operator Runbooks:** [docs/runbooks/mr-workflow.md](docs/runbooks/mr-workflow.md) | [docs/runbooks/rollback-recovery.md](docs/runbooks/rollback-recovery.md) | [docs/runbooks/slo-gate-remediation.md](docs/runbooks/slo-gate-remediation.md)
 
