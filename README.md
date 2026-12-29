@@ -92,46 +92,6 @@ GitLab Repo & CI/CD Pipeline -> Supply Chain (build -> sbom -> scan) -> OpenTofu
 
 ---
 
-## 6. Live Production Evidence (screenshots/)
-
-### Full Pipeline Passing (`build -> sbom -> scan -> init -> validate -> plan`)
-Pipeline `#3256639517` green (manual `apply` / `proxmox-apply` gates untouched): ![GitLab Pipeline Pass](screenshots/gitlab-pipeline-pass.png)
-
-### SBOM Artifact Verification (`sbom.spdx.json`)
-Pipeline `#3256607544` artifact verified (30-day retention): ![SBOM Artifact](screenshots/sbom-artifact-verified.png)
-
-### Trivy Vulnerability Scan (`trivy-report.json`)
-Report-only baseline scan (`HIGH,CRITICAL`, `--exit-code 0`): ![Trivy Report](screenshots/trivy-scan-report.png)
-
----
-> **Latest Update (Pipeline `#3256607544`):** `build_image` and `generate_sbom` passed; `sbom.spdx.json` artifact generated and verified under Job artifacts.
-
-> **Latest Update (Pipeline `#3256639517`):** Full supply chain + IaC pipeline passed (`build -> sbom -> scan -> init -> validate -> plan / proxmox-plan`), leaving manual `apply` / `proxmox-apply` gates untouched. See [`docs/HANDOFF.md`](docs/HANDOFF.md) for next steps.
-- **Handoff & Ops Runbook:** [docs/HANDOFF.md](docs/HANDOFF.md)
-- **Architecture & Decisions:** [docs/architecture.md](docs/architecture.md) | [docs/decisions.md](docs/decisions.md) | [docs/build-log.md](docs/build-log.md) | [docs/build-plan.md](docs/build-plan.md) | [docs/changelog.md](docs/changelog.md) | [docs/lessons-learned.md](docs/lessons-learned.md)
-- **Discovery & Baselines:** [docs/discovery/cluster-baseline.md](docs/discovery/cluster-baseline.md) | [docs/discovery/supply-chain-baseline.md](docs/discovery/supply-chain-baseline.md)
-- **SLO Gating & Policy:** [docs/slo-gating/sli-slo-definitions.md](docs/slo-gating/sli-slo-definitions.md) | [docs/slo-gating/error-budget-policy.md](docs/slo-gating/error-budget-policy.md)
-- **Operator Runbooks:** [docs/runbooks/mr-workflow.md](docs/runbooks/mr-workflow.md) | [docs/runbooks/rollback-recovery.md](docs/runbooks/rollback-recovery.md) | [docs/runbooks/slo-gate-remediation.md](docs/runbooks/slo-gate-remediation.md)
-
----
-
-## 6. Live Production Evidence (screenshots/)
-
-### Full Pipeline Passing (`build -> sbom -> scan -> init -> validate -> plan`)
-Pipeline `#3256639517` green: ![GitLab Pipeline Pass](screenshots/gitlab-pipeline-pass.png)
-
-### SBOM Artifact Verification (`sbom.spdx.json`)
-Pipeline `#3256607544` artifact verified: ![SBOM Artifact](screenshots/sbom-artifact-verified.png)
-
-### Trivy Vulnerability Scan (`trivy-report.json`)
-Report-only baseline (`HIGH,CRITICAL`, `--exit-code 0`): ![Trivy Report](screenshots/trivy-scan-report.png)
-
----
-> **Latest Update (Pipeline `#3256607544`):** `build_image` and `generate_sbom` passed; `sbom.spdx.json` artifact generated and verified under Job artifacts.
-
-> **Latest Update (Pipeline `#3256639517`):** Full supply chain + IaC pipeline passed (`build -> sbom -> scan -> init -> validate -> plan / proxmox-plan`), leaving manual `apply` / `proxmox-apply` gates untouched. See [`docs/HANDOFF.md`](docs/HANDOFF.md) for next steps.
-
-
 ## Pipeline & Supply-Chain Evidence
 
 ### 1. Full 5-Stage Green Pipeline (`build` → `sbom` → `scan` → `slo_gate` → `promote`)
