@@ -149,3 +149,10 @@ Report-only baseline (`HIGH,CRITICAL`, `--exit-code 0`): ![Trivy Report](screens
 
 * **Trivy Scan Job Log:**
   ![Trivy Scan Log](docs/images/trivy-scan-log.png)
+
+### 4. Live Grafana SLO Gate Dashboard (Pushgateway + Prometheus)
+* **Prometheus Scrape Target:** `pushgateway` aligned at column 0 in `prometheus.yml`, validated via `promtool` against `/tmp/prometheus.yml.test`, safely applied (`chattr -i` / reload / `chattr +i`), and verified `up{job="pushgateway"} == 1`.
+* **Live Gate Telemetry:** Availability **100.0000%**, Error Rate **0.00%**, p95 Latency **7.47 ms**, Gate Decision **APPROVED**.
+* **CI Gate Run:** `gitlab_slo_gate_passed` (`3258247741 @ 50fd0aa0`, duration `12s`).
+
+![Grafana SLO Gate Dashboard](docs/images/grafana-slo-gate-dashboard.png)
