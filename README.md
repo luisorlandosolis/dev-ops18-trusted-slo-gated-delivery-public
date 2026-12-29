@@ -1,5 +1,7 @@
 # Dev-Ops-18: Trusted SLO-Gated Delivery
 
+![Architecture Diagram](docs/images/devops18.png)
+
 ![Dev-Ops-18 Trusted SLO-Gated Delivery Architecture](./diagrams/slo-gated-delivery-architecture.jpeg)
 
 ![GitLab CI/CD](https://img.shields.io/badge/CI%2FCD-GitLab_Pipelines-FC6D26?style=flat&logo=gitlab&logoColor=white)
@@ -128,3 +130,22 @@ Report-only baseline (`HIGH,CRITICAL`, `--exit-code 0`): ![Trivy Report](screens
 > **Latest Update (Pipeline `#3256607544`):** `build_image` and `generate_sbom` passed; `sbom.spdx.json` artifact generated and verified under Job artifacts.
 
 > **Latest Update (Pipeline `#3256639517`):** Full supply chain + IaC pipeline passed (`build -> sbom -> scan -> init -> validate -> plan / proxmox-plan`), leaving manual `apply` / `proxmox-apply` gates untouched. See [`docs/HANDOFF.md`](docs/HANDOFF.md) for next steps.
+
+
+## Pipeline & Supply-Chain Evidence
+
+### 1. Full 5-Stage Green Pipeline (`build` → `sbom` → `scan` → `slo_gate` → `promote`)
+![5-Stage Pipeline Passed](docs/images/pipeline-5stage-passed.png)
+
+### 2. SLO Breach Halting Promotion
+![SLO Breach Blocked](docs/images/pipeline-breach-blocked.png)
+
+### 3. Generated Supply-Chain Artifacts
+* **SPDX SBOM (`sbom.spdx.json`):**
+  ![SBOM Artifact](docs/images/sbom-artifact-spdx.png)
+
+* **Trivy Vulnerability Report (`trivy-report.json`):**
+  ![Trivy Artifact](docs/images/trivy-artifact-report.png)
+
+* **Trivy Scan Job Log:**
+  ![Trivy Scan Log](docs/images/trivy-scan-log.png)
