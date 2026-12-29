@@ -24,6 +24,7 @@ generate_sbom:
   image:
     name: anchore/syft:debug
     entrypoint: [""]
+  variables:
     SYFT_REGISTRY_AUTH_AUTHORITY: "$CI_REGISTRY"
     SYFT_REGISTRY_AUTH_USERNAME: "$CI_REGISTRY_USER"
     SYFT_REGISTRY_AUTH_PASSWORD: "$CI_REGISTRY_PASSWORD"
@@ -42,6 +43,7 @@ trivy_scan:
   image:
     name: aquasec/trivy:latest
     entrypoint: [""]
+  variables:
     TRIVY_USERNAME: "$CI_REGISTRY_USER"
     TRIVY_PASSWORD: "$CI_REGISTRY_PASSWORD"
     TRIVY_AUTH_URL: "$CI_REGISTRY"
