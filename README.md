@@ -2,7 +2,6 @@
 
 ![Architecture Diagram](docs/images/devops18.png)
 
-![Dev-Ops-18 Trusted SLO-Gated Delivery Architecture](./diagrams/slo-gated-delivery-architecture.jpeg)
 
 ![GitLab CI/CD](https://img.shields.io/badge/CI%2FCD-GitLab_Pipelines-FC6D26?style=flat&logo=gitlab&logoColor=white)
 ![Supply Chain](https://img.shields.io/badge/Supply_Chain-Syft_SBOM_%2B_Trivy-22C55E?style=flat)
@@ -50,7 +49,7 @@ GitLab Repo & CI/CD Pipeline -> Supply Chain (build -> sbom -> scan) -> OpenTofu
 | **Vulnerability Scanning** | Aqua Trivy (`aquasec/trivy:latest`) | `entrypoint: [""]`, scans `HIGH,CRITICAL` CVEs (`--exit-code 0` baseline), outputs table + `trivy-report.json`. |
 | **IaC Baseline** | OpenTofu / Proxmox (from Dev-Ops-17) | `init -> validate -> plan / proxmox-plan -> apply / proxmox-apply` (undisturbed). |
 | **Target Cluster** | `k3s` (sanitized in public mirror) | Target deployment cluster for `@sha256`-pinned workloads. |
-| **SLO Gate (Planned)** | `[REPLACE: Prometheus / curl+jq / Sloth]` | Evaluates live SLIs and error-budget burn rate before promotion. |
+| **SLO Gate (Planned)** | `Prometheus / Pushgateway / curl + jq / Grafana` | Evaluates live SLIs and error-budget burn rate before promotion. |
 
 ---
 ## 4. Key Capabilities & Engineering Standards
